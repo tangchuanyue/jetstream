@@ -5,9 +5,13 @@ namespace Laravel\Jetstream;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Laravel\Jetstream\Contracts\AddsTeamMembers;
+use Laravel\Jetstream\Contracts\ConfirmsTwoFactorAuthentication;
 use Laravel\Jetstream\Contracts\CreatesTeams;
 use Laravel\Jetstream\Contracts\DeletesTeams;
 use Laravel\Jetstream\Contracts\DeletesUsers;
+use Laravel\Jetstream\Contracts\DisablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\EnablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\GeneratesNewRecoveryCodes;
 use Laravel\Jetstream\Contracts\InvitesTeamMembers;
 use Laravel\Jetstream\Contracts\RemovesTeamMembers;
 use Laravel\Jetstream\Contracts\UpdatesTeamNames;
@@ -444,11 +448,26 @@ class Jetstream
         return app()->singleton(DeletesUsers::class, $class);
     }
 
-    /**
-     * Manage Jetstream's Inertia settings.
-     *
-     * @return \Laravel\Jetstream\InertiaManager
-     */
+    public static function enableTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(EnablesTwoFactorAuthentication::class, $class);
+    }
+
+    public static function confirmTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(ConfirmsTwoFactorAuthentication::class, $class);
+    }
+
+    public static function disableTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(DisablesTwoFactorAuthentication::class, $class);
+    }
+
+    public static function generateNewRecoveryCodesUsing(string $class)
+    {
+        return app()->singleton(GeneratesNewRecoveryCodes::class, $class);
+    }
+
     public static function inertia()
     {
         if (is_null(static::$inertiaManager)) {
