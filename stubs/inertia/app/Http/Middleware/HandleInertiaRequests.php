@@ -36,6 +36,7 @@ class HandleInertiaRequests extends Middleware
                 ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],
+            'theme' => fn () => $request->cookie('theme') ?? 'system',
         ];
     }
 }
