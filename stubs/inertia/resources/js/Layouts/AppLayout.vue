@@ -7,6 +7,7 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
+import SwitchTheme from '@/Components/SwitchTheme.vue';
 
 defineProps({
     title: String,
@@ -55,6 +56,8 @@ const logout = () => {
                         </div>
 
                         <div class="hidden sm:flex sm:items-center sm:ms-6">
+                            <SwitchTheme />
+
                             <div class="ms-3 relative">
                                 <!-- Teams Dropdown -->
                                 <Dropdown v-if="$page.props.jetstream.hasTeamFeatures" align="right" width="60">
@@ -214,6 +217,10 @@ const logout = () => {
                         </div>
 
                         <div class="mt-3 space-y-1">
+                            <div class="px-4 py-2">
+                                <SwitchTheme />
+                            </div>
+
                             <ResponsiveNavLink :href="route('profile.show')" :active="route().current('profile.show')">
                                 Profile
                             </ResponsiveNavLink>

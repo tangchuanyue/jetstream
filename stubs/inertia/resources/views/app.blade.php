@@ -14,6 +14,16 @@
         @routes
         @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
         @inertiaHead
+        <script>
+            (function() {
+                var theme = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+                theme = theme ? theme[1] : 'system';
+                window.__INITIAL_THEME__ = theme;
+                if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            })();
+        </script>
     </head>
     <body class="font-sans antialiased">
         @inertia
