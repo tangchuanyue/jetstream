@@ -5,9 +5,13 @@ namespace Laravel\Jetstream;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Laravel\Jetstream\Contracts\AddsTeamMembers;
+use Laravel\Jetstream\Contracts\ConfirmsTwoFactorAuthentication;
 use Laravel\Jetstream\Contracts\CreatesTeams;
 use Laravel\Jetstream\Contracts\DeletesTeams;
 use Laravel\Jetstream\Contracts\DeletesUsers;
+use Laravel\Jetstream\Contracts\DisablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\EnablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\GeneratesNewTwoFactorAuthenticationRecoveryCodes;
 use Laravel\Jetstream\Contracts\InvitesTeamMembers;
 use Laravel\Jetstream\Contracts\RemovesTeamMembers;
 use Laravel\Jetstream\Contracts\UpdatesTeamNames;
@@ -442,6 +446,50 @@ class Jetstream
     public static function deleteUsersUsing(string $class)
     {
         return app()->singleton(DeletesUsers::class, $class);
+    }
+
+    /**
+     * Register a class / callback that should be used to enable two factor authentication.
+     *
+     * @param  string  $class
+     * @return void
+     */
+    public static function enableTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(EnablesTwoFactorAuthentication::class, $class);
+    }
+
+    /**
+     * Register a class / callback that should be used to confirm two factor authentication.
+     *
+     * @param  string  $class
+     * @return void
+     */
+    public static function confirmTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(ConfirmsTwoFactorAuthentication::class, $class);
+    }
+
+    /**
+     * Register a class / callback that should be used to disable two factor authentication.
+     *
+     * @param  string  $class
+     * @return void
+     */
+    public static function disableTwoFactorAuthenticationUsing(string $class)
+    {
+        return app()->singleton(DisablesTwoFactorAuthentication::class, $class);
+    }
+
+    /**
+     * Register a class / callback that should be used to generate new two factor authentication recovery codes.
+     *
+     * @param  string  $class
+     * @return void
+     */
+    public static function generateNewTwoFactorAuthenticationRecoveryCodesUsing(string $class)
+    {
+        return app()->singleton(GeneratesNewTwoFactorAuthenticationRecoveryCodes::class, $class);
     }
 
     /**

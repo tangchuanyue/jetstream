@@ -4,8 +4,8 @@ namespace Laravel\Jetstream\Http\Controllers\Inertia\Concerns;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Laravel\Fortify\Features;
+use Laravel\Jetstream\Contracts\DisablesTwoFactorAuthentication;
 
 trait ConfirmsTwoFactorAuthentication
 {
@@ -35,7 +35,7 @@ trait ConfirmsTwoFactorAuthentication
 
         // If the profile is reloaded and is not confirmed but was previously in confirming state, disable...
         if ($this->neverFinishedConfirmingTwoFactorAuthentication($request, $currentTime)) {
-            app(DisableTwoFactorAuthentication::class)(Auth::user());
+            app(DisablesTwoFactorAuthentication::class)->disable(Auth::user());
 
             $request->session()->put('two_factor_empty_at', $currentTime);
             $request->session()->remove('two_factor_confirming_at');
