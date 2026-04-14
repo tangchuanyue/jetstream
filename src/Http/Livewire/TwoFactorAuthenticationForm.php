@@ -3,12 +3,12 @@
 namespace Laravel\Jetstream\Http\Livewire;
 
 use Illuminate\Support\Facades\Auth;
-use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
-use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
-use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
-use Laravel\Fortify\Actions\GenerateNewRecoveryCodes;
 use Laravel\Fortify\Features;
 use Laravel\Jetstream\ConfirmsPasswords;
+use Laravel\Jetstream\Contracts\ConfirmsTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\DisablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\EnablesTwoFactorAuthentication;
+use Laravel\Jetstream\Contracts\GeneratesNewRecoveryCodes;
 use Livewire\Component;
 
 class TwoFactorAuthenticationForm extends Component
@@ -52,23 +52,23 @@ class TwoFactorAuthenticationForm extends Component
     {
         if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm') &&
             is_null(Auth::user()->two_factor_confirmed_at)) {
-            app(DisableTwoFactorAuthentication::class)(Auth::user());
+            app(DisablesTwoFactorAuthentication::class)->disable(Auth::user());
         }
     }
 
     /**
      * Enable two factor authentication for the user.
      *
-     * @param  \Laravel\Fortify\Actions\EnableTwoFactorAuthentication  $enable
+     * @param  \Laravel\Jetstream\Contracts\EnablesTwoFactorAuthentication  $enable
      * @return void
      */
-    public function enableTwoFactorAuthentication(EnableTwoFactorAuthentication $enable)
+    public function enableTwoFactorAuthentication(EnablesTwoFactorAuthentication $enable)
     {
         if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword')) {
             $this->ensurePasswordIsConfirmed();
         }
 
-        $enable(Auth::user());
+        $enable->enable(Auth::user());
 
         $this->showingQrCode = true;
 
@@ -82,16 +82,16 @@ class TwoFactorAuthenticationForm extends Component
     /**
      * Confirm two factor authentication for the user.
      *
-     * @param  \Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication  $confirm
+     * @param  \Laravel\Jetstream\Contracts\ConfirmsTwoFactorAuthentication  $confirm
      * @return void
      */
-    public function confirmTwoFactorAuthentication(ConfirmTwoFactorAuthentication $confirm)
+    public function confirmTwoFactorAuthentication(ConfirmsTwoFactorAuthentication $confirm)
     {
         if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword')) {
             $this->ensurePasswordIsConfirmed();
         }
 
-        $confirm(Auth::user(), $this->code);
+        $confirm->confirm(Auth::user(), $this->code);
 
         $this->showingQrCode = false;
         $this->showingConfirmation = false;
@@ -115,16 +115,16 @@ class TwoFactorAuthenticationForm extends Component
     /**
      * Generate new recovery codes for the user.
      *
-     * @param  \Laravel\Fortify\Actions\GenerateNewRecoveryCodes  $generate
+     * @param  \Laravel\Jetstream\Contracts\GeneratesNewRecoveryCodes  $generate
      * @return void
      */
-    public function regenerateRecoveryCodes(GenerateNewRecoveryCodes $generate)
+    public function regenerateRecoveryCodes(GeneratesNewRecoveryCodes $generate)
     {
         if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword')) {
             $this->ensurePasswordIsConfirmed();
         }
 
-        $generate(Auth::user());
+        $generate->generate(Auth::user());
 
         $this->showingRecoveryCodes = true;
     }
@@ -132,16 +132,16 @@ class TwoFactorAuthenticationForm extends Component
     /**
      * Disable two factor authentication for the user.
      *
-     * @param  \Laravel\Fortify\Actions\DisableTwoFactorAuthentication  $disable
+     * @param  \Laravel\Jetstream\Contracts\DisablesTwoFactorAuthentication  $disable
      * @return void
      */
-    public function disableTwoFactorAuthentication(DisableTwoFactorAuthentication $disable)
+    public function disableTwoFactorAuthentication(DisablesTwoFactorAuthentication $disable)
     {
         if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword')) {
             $this->ensurePasswordIsConfirmed();
         }
 
-        $disable(Auth::user());
+        $disable->disable(Auth::user());
 
         $this->showingQrCode = false;
         $this->showingConfirmation = false;
