@@ -3,9 +3,13 @@
 namespace App\Providers;
 
 use App\Actions\Jetstream\AddTeamMember;
+use App\Actions\Jetstream\ConfirmTwoFactorAuthentication;
 use App\Actions\Jetstream\CreateTeam;
 use App\Actions\Jetstream\DeleteTeam;
 use App\Actions\Jetstream\DeleteUser;
+use App\Actions\Jetstream\DisableTwoFactorAuthentication;
+use App\Actions\Jetstream\EnableTwoFactorAuthentication;
+use App\Actions\Jetstream\GenerateNewTwoFactorAuthenticationRecoveryCodes;
 use App\Actions\Jetstream\InviteTeamMember;
 use App\Actions\Jetstream\RemoveTeamMember;
 use App\Actions\Jetstream\UpdateTeamName;
@@ -36,6 +40,10 @@ class JetstreamServiceProvider extends ServiceProvider
         Jetstream::removeTeamMembersUsing(RemoveTeamMember::class);
         Jetstream::deleteTeamsUsing(DeleteTeam::class);
         Jetstream::deleteUsersUsing(DeleteUser::class);
+        Jetstream::enableTwoFactorAuthenticationUsing(EnableTwoFactorAuthentication::class);
+        Jetstream::confirmTwoFactorAuthenticationUsing(ConfirmTwoFactorAuthentication::class);
+        Jetstream::disableTwoFactorAuthenticationUsing(DisableTwoFactorAuthentication::class);
+        Jetstream::generateNewTwoFactorAuthenticationRecoveryCodesUsing(GenerateNewTwoFactorAuthenticationRecoveryCodes::class);
     }
 
     /**

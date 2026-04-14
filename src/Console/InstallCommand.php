@@ -215,6 +215,10 @@ class InstallCommand extends Command implements PromptsForMissingInput
         copy(__DIR__.'/../../stubs/app/Actions/Fortify/CreateNewUser.php', app_path('Actions/Fortify/CreateNewUser.php'));
         copy(__DIR__.'/../../stubs/app/Actions/Fortify/UpdateUserProfileInformation.php', app_path('Actions/Fortify/UpdateUserProfileInformation.php'));
         copy(__DIR__.'/../../stubs/app/Actions/Jetstream/DeleteUser.php', app_path('Actions/Jetstream/DeleteUser.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/EnableTwoFactorAuthentication.php', app_path('Actions/Jetstream/EnableTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/ConfirmTwoFactorAuthentication.php', app_path('Actions/Jetstream/ConfirmTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/DisableTwoFactorAuthentication.php', app_path('Actions/Jetstream/DisableTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/GenerateNewTwoFactorAuthenticationRecoveryCodes.php', app_path('Actions/Jetstream/GenerateNewTwoFactorAuthenticationRecoveryCodes.php'));
 
         // Components...
         (new Filesystem)->copyDirectory(__DIR__.'/../../stubs/livewire/resources/views/components', resource_path('views/components'));
@@ -420,6 +424,10 @@ EOF;
         copy(__DIR__.'/../../stubs/app/Actions/Fortify/CreateNewUser.php', app_path('Actions/Fortify/CreateNewUser.php'));
         copy(__DIR__.'/../../stubs/app/Actions/Fortify/UpdateUserProfileInformation.php', app_path('Actions/Fortify/UpdateUserProfileInformation.php'));
         copy(__DIR__.'/../../stubs/app/Actions/Jetstream/DeleteUser.php', app_path('Actions/Jetstream/DeleteUser.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/EnableTwoFactorAuthentication.php', app_path('Actions/Jetstream/EnableTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/ConfirmTwoFactorAuthentication.php', app_path('Actions/Jetstream/ConfirmTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/DisableTwoFactorAuthentication.php', app_path('Actions/Jetstream/DisableTwoFactorAuthentication.php'));
+        copy(__DIR__.'/../../stubs/app/Actions/Jetstream/GenerateNewTwoFactorAuthenticationRecoveryCodes.php', app_path('Actions/Jetstream/GenerateNewTwoFactorAuthenticationRecoveryCodes.php'));
 
         // Blade Views...
         copy(__DIR__.'/../../stubs/inertia/resources/views/app.blade.php', resource_path('views/app.blade.php'));
